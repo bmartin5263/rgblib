@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <variant>
 #include <optional>
+#include <unordered_map>
 #include "SystemEvents.h"
 #include "Func.h"
 

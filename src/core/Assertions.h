@@ -5,7 +5,6 @@
 #ifndef RGBLIB_ASSERT_H
 #define RGBLIB_ASSERT_H
 
-//#ifndef NDEBUG
 #include "Debug.h"
 #include "Log.h"
 #define FAIL(message) \

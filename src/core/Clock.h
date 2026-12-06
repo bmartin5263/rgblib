@@ -15,9 +15,9 @@ class Clock {
 public:
   static auto _NextFrame() -> void { Implementation().nextFrame(); }
   static auto Start() -> void { Implementation().start(); }
-  static auto Now() -> Timestamp { return Timestamp{System::MicroTime()}; }
   static auto Delta() -> Duration { return Duration{ Implementation().delta() }; }
   static auto Fps() -> uint { return Implementation().fps(); }
+  static auto Now() -> Timestamp { return Timestamp{System::MicroTime()}; }
 
 private:
   static auto Implementation() -> priv::ClockImpl&;

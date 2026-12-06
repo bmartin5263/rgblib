@@ -59,7 +59,7 @@ auto printHeader(const char* level, const char* function) -> void {
   char buffer[BUFFER_SIZE];
   auto length = snprintf(
     buffer, sizeof(buffer),
-    "%02llu:%02llu:%02llu.%03llu [%-5s] [%-60s] : ",
+    "%02llu:%02llu:%02llu.%03llu [%-5s] [%-20s] : ",
     static_cast<unsigned long long>(hours),
     static_cast<unsigned long long>(minutes),
     static_cast<unsigned long long>(seconds),

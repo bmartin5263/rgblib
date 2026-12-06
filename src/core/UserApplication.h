@@ -181,7 +181,11 @@ auto UserApplication<EventVariantT>::configureApplication() -> void {
   }
 
   if (!mBackgroundTasks.empty()) {
+#if RGB_NATIVE
+    std::thread{BackgroundTaskRunnerStatic, this}.detach();
+#else
     xTaskCreatePinnedToCore(BackgroundTaskRunnerStatic, "backgroundTaskRunner", 8192, this, 1, nullptr, 1);
+#endif
   }
 }
 
@@ -216,12 +220,16 @@ auto UserApplication<EventVariantT>::BackgroundTaskRunnerStatic(void* params) ->
 
 template<typename EventVariantT>
 auto UserApplication<EventVariantT>::backgroundTaskRunner() -> void {
-  INFO("Background Task Runner Started with %i tasks", mBackgroundTasks.size());
+  INFO("Background Task Runner Started with %lu tasks", mBackgroundTasks.size());
   while (true) {
     for (auto& task : mBackgroundTasks) {
       task();
     }
+#if RGB_NATIVE
+    std::this_thread::sleep_for(std::chrono::microseconds(1));
+#else
     vTaskDelay(1);
+#endif
   }
 }
 
