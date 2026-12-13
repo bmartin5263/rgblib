@@ -113,6 +113,14 @@ auto UserApplication<EventVariantT>::setup() -> void {
   Clock::Start();
   PublishEvent(AppReady{{Clock::Now()}});
   initialize();
+
+  if (!mBackgroundTasks.empty()) {
+#if RGB_NATIVE
+    std::thread{BackgroundTaskRunnerStatic, this}.detach();
+#else
+    xTaskCreatePinnedToCore(BackgroundTaskRunnerStatic, "backgroundTaskRunner", RGB_BACKGROUND_TASK_STACK_SIZE, this, 1, nullptr, RGB_BACKGROUND_TASK_CORE);
+#endif
+  }
 }
 
 template<typename EventVariantT>
@@ -186,14 +194,6 @@ auto UserApplication<EventVariantT>::configureApplication() -> void {
 
   if (appConfig.mHeartbeat) {
     Debug::SetBlinker(BlinkerColor::PURPLE, []() { return true; });
-  }
-
-  if (!mBackgroundTasks.empty()) {
-#if RGB_NATIVE
-    std::thread{BackgroundTaskRunnerStatic, this}.detach();
-#else
-    xTaskCreatePinnedToCore(BackgroundTaskRunnerStatic, "backgroundTaskRunner", RGB_BACKGROUND_TASK_STACK_SIZE, this, 1, nullptr, RGB_BACKGROUND_TASK_CORE);
-#endif
   }
 }
 
