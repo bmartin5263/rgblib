@@ -9,6 +9,14 @@
 #define RGB_OTA 0
 #endif
 
+#ifndef RGB_BACKGROUND_TASK_STACK_SIZE
+#define RGB_BACKGROUND_TASK_STACK_SIZE 8192
+#endif
+
+#ifndef RGB_BACKGROUND_TASK_CORE
+#define RGB_BACKGROUND_TASK_CORE 0
+#endif
+
 #include "Application.h"
 #include "UserApplicationConfigurer.h"
 #include "LEDDevice.h"
@@ -36,7 +44,7 @@ public:
 
   UserApplication() = default;
 
-  auto run() -> void;
+  [[noreturn]] auto run() -> void;
   auto setup() -> void;
   auto loop() -> void;
   auto publishSystemEvent(const SystemEvent& event) -> void final;
@@ -78,7 +86,7 @@ protected:
 };
 
 template<typename EventVariantT>
-auto UserApplication<EventVariantT>::run() -> void {
+[[noreturn]] auto UserApplication<EventVariantT>::run() -> void {
   setup();
   while (true) {
     loop();
@@ -184,7 +192,7 @@ auto UserApplication<EventVariantT>::configureApplication() -> void {
 #if RGB_NATIVE
     std::thread{BackgroundTaskRunnerStatic, this}.detach();
 #else
-    xTaskCreatePinnedToCore(BackgroundTaskRunnerStatic, "backgroundTaskRunner", 8192, this, 1, nullptr, 1);
+    xTaskCreatePinnedToCore(BackgroundTaskRunnerStatic, "backgroundTaskRunner", RGB_BACKGROUND_TASK_STACK_SIZE, this, 1, nullptr, RGB_BACKGROUND_TASK_CORE);
 #endif
   }
 }

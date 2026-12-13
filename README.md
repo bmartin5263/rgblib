@@ -53,26 +53,28 @@ Sometimes the distinction isn't perfect in code, but that is the goal of the fra
 ### Configuration
 The following compile-time flags can be used to change application behavior, configure memory, and enable features.
 
-| Macro                  | Usage                                                                                                            | Default                          |
-|------------------------|------------------------------------------------------------------------------------------------------------------|----------------------------------|
-| `RGB_ARDUINO_ESP32`    | Uses Arduino ESP32 implementation of hardware abstractions                                                       | `0` (disabled)                   |
-| `RGB_NATIVE`           | Uses Native implementation of hardware abstractions                                                              | `0` (disabled)                   |
-| `RGB_DEBUG`            | Enables debugging features like printf-style logging and monitoring                                              | `0` (disabled)                   |
-| `RGB_LOG_LEVEL`        | Log verbosity: `0`=None, `1`=Error, `2`=Info, `3`=Trace                                                          | `2` if `RGB_DEBUG` set, else `0` |
-| `RGB_OTA`              | Enables Over-the-Air firmware updates and WiFi connectivity                                                      | `0` (disabled)                   |
-| `RGB_WIFI_SSID`        | WiFi network SSID used for OTA connectivity                                                                      | `""` (empty)                     |
-| `RGB_WIFI_PASSWORD`    | WiFi network password used for OTA connectivity                                                                  | `""` (empty)                     |
-| `RGB_INPLACE_FUNCTION` | Uses a fixed-size, non-allocating function wrapper instead of `std::function` for callbacks                      | `1` (enabled)                    |
-| `RGB_FUNCTION_SIZE`    | Storage in bytes for each callback when `RGB_INPLACE_FUNCTION` is set; captures larger than this fail to compile | `32` bytes                       |
-| `RGB_MAX_ANIMATIONS`   | Maximum number of concurrently active animations in the `Animations` pool                                        | `7`                              |
-| `RGB_MAX_EFFECTS`      | Maximum number of concurrently active effects in the `Effects` pool                                              | `7`                              |
-| `RGB_MAX_TIMERS`       | Maximum number of concurrently active timers in the `Timer` pool                                                 | `7`                              |
-| `RGB_IIC_SDA`          | GPIO pin used for the I2C SDA line                                                                               | `SDA`                            |
-| `RGB_IIC_SCL`          | GPIO pin used for the I2C SCL line                                                                               | `SCL`                            |
-| `RGB_SPI_CS`           | GPIO pin used for the SPI chip-select line                                                                       | `A0`                             |
-| `RGB_SPI_MOSI`         | GPIO pin used for the SPI MOSI line                                                                              | `A1`                             |
-| `RGB_SPI_SCK`          | GPIO pin used for the SPI clock line                                                                             | `A2`                             |
-| `RGB_SPI_MISO`         | GPIO pin used for the SPI MISO line                                                                              | `A3`                             |
+| Macro                            | Usage                                                                                                            | Default                          |
+|----------------------------------|------------------------------------------------------------------------------------------------------------------|----------------------------------|
+| `RGB_ARDUINO_ESP32`              | Uses Arduino ESP32 implementation of hardware abstractions                                                       | `0` (disabled)                   |
+| `RGB_NATIVE`                     | Uses Native implementation of hardware abstractions                                                              | `0` (disabled)                   |
+| `RGB_DEBUG`                      | Enables debugging features like printf-style logging and monitoring                                              | `0` (disabled)                   |
+| `RGB_LOG_LEVEL`                  | Log verbosity: `0`=None, `1`=Error, `2`=Info, `3`=Trace                                                          | `2` if `RGB_DEBUG` set, else `0` |
+| `RGB_OTA`                        | Enables Over-the-Air firmware updates and WiFi connectivity                                                      | `0` (disabled)                   |
+| `RGB_WIFI_SSID`                  | WiFi network SSID used for OTA connectivity                                                                      | `""` (empty)                     |
+| `RGB_WIFI_PASSWORD`              | WiFi network password used for OTA connectivity                                                                  | `""` (empty)                     |
+| `RGB_INPLACE_FUNCTION`           | Uses a fixed-size, non-allocating function wrapper instead of `std::function` for callbacks                      | `1` (enabled)                    |
+| `RGB_FUNCTION_SIZE`              | Storage in bytes for each callback when `RGB_INPLACE_FUNCTION` is set; captures larger than this fail to compile | `32` bytes                       |
+| `RGB_MAX_ANIMATIONS`             | Maximum number of concurrently active animations in the `Animations` pool                                        | `7`                              |
+| `RGB_MAX_EFFECTS`                | Maximum number of concurrently active effects in the `Effects` pool                                              | `7`                              |
+| `RGB_MAX_TIMERS`                 | Maximum number of concurrently active timers in the `Timer` pool                                                 | `7`                              |
+| `RGB_BACKGROUND_TASK_STACK_SIZE` | Stack size in bytes of the FreeRTOS task running background tasks (ignored in native mode)                       | `8192` bytes                     |
+| `RGB_BACKGROUND_TASK_CORE`       | CPU core the background task runner is pinned to (ignored in native mode)                                        | `0`                              |
+| `RGB_IIC_SDA`                    | GPIO pin used for the I2C SDA line                                                                               | `SDA`                            |
+| `RGB_IIC_SCL`                    | GPIO pin used for the I2C SCL line                                                                               | `SCL`                            |
+| `RGB_SPI_CS`                     | GPIO pin used for the SPI chip-select line                                                                       | `A0`                             |
+| `RGB_SPI_MOSI`                   | GPIO pin used for the SPI MOSI line                                                                              | `A1`                             |
+| `RGB_SPI_SCK`                    | GPIO pin used for the SPI clock line                                                                             | `A2`                             |
+| `RGB_SPI_MISO`                   | GPIO pin used for the SPI MISO line                                                                              | `A3`                             |
 
 ## Features
 
